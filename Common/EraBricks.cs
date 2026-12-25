@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using GHPC;
 using GHPC.AI.Interfaces;
+using GHPC.Weaponry;
 using GHPC.Weapons;
 using HarmonyLib;
 using MelonLoader;
@@ -367,10 +367,8 @@ namespace T90A.Common
 		[ThreadStatic] static LiveRound _round;
 		[ThreadStatic] static bool _hadLine, _parentHadLine;
 		[ThreadStatic] static Stack<(LiveRound round, bool had, bool parentHad)> _penStack;
-		static readonly AccessTools.FieldRef<LiveRound.ShotStory, HashSet<string>> StoryEvents =
-			Reflect.FieldRefAccess<LiveRound.ShotStory, HashSet<string>>("events");
-		static readonly AccessTools.FieldRef<LiveRound.ShotStory, StringBuilder> StoryText =
-			Reflect.FieldRefAccess<LiveRound.ShotStory, StringBuilder>("builder");
+		static readonly AccessTools.FieldRef<ShotStory, HashSet<string>> StoryEvents =
+			Reflect.FieldRefAccess<ShotStory, HashSet<string>>("_events");
 
 		static void Patch()
 		{
@@ -420,7 +418,7 @@ namespace T90A.Common
 			return null;
 		}
 
-		static bool Said(LiveRound.ShotStory story)
+		static bool Said(ShotStory story)
 		{
 			if (story == null || StoryEvents == null) return false;
 			var events = StoryEvents(story);
@@ -553,20 +551,11 @@ namespace T90A.Common
 
 		static void Unsay(LiveRound r)
 		{
-			if (StoryText == null || StoryEvents == null) return;
+			if (StoryEvents == null) return;
 			foreach (var (story, had) in new[] { (r.Story, _hadLine), (r.ParentRound?.Story, _parentHadLine) })
 			{
 				if (story == null || had) continue;
-				var text = StoryText(story);
-				var events = StoryEvents(story);
-				string line = DetonatedEvent + Environment.NewLine;
-				if (text == null
-					|| events == null
-					|| text.Length < line.Length
-					|| text.ToString(text.Length - line.Length, line.Length) != line)
-					continue;
-				text.Length -= line.Length;
-				events.Remove(DetonatedEvent);
+				StoryEvents(story)?.Remove(DetonatedEvent);
 			}
 		}
 	}

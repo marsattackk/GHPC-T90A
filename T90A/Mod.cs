@@ -4,7 +4,7 @@ using MelonLoader.Utils;
 using T90A.Common;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(T90A.T90AMod), "T-90A", "0.5.3", "marsattackk")]
+[assembly: MelonInfo(typeof(T90A.T90AMod), "T-90A", "0.5.4", "marsattackk")]
 [assembly: MelonGame("Radian Simulations LLC", "GHPC")]
 [assembly: HarmonyDontPatchAll]   // off means off: nothing is patched until Enabled has been read
 

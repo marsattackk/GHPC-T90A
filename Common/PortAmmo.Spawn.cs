@@ -5,6 +5,7 @@ using System.Reflection;
 using GHPC;
 using GHPC.Mission;
 using GHPC.Vehicle;
+using GHPC.Weaponry;
 using GHPC.Weapons;
 using MelonLoader;
 using UnityEngine;

@@ -55,8 +55,8 @@ namespace T90A.Common
 			var start = jetStart - forward * StandOff;
 			var end = jetStart + forward * PrecursorDepth;
 			var shot = new GHPC.Weapons.ShotInfo(start, forward, PrecursorType(shell.Info), shell.Shooter, shell.ShotInfo);
-			shot.AddShotFrame(end, forward, new GHPC.Weapons.ShotInfo.ShotFrameData { IsJet = true }, end, null);
-			AarController.Instance.AddShot(shot);
+			shot.AddShotFrame(end, forward, new GHPC.Weapons.ShotInfo.ShotFrameData(null, null, null, null, null, false, false, false, false, true, false), end, null);
+			AarController.Instance.AddShot(shot, shell);
 		}
 
 		internal static IEnumerator Bursts(
@@ -185,11 +185,11 @@ namespace T90A.Common
 		}
 	}
 
-	[HarmonyPatch(typeof(AarController), "createShotTrace")]
+	[HarmonyPatch(typeof(AarController), "SetupShotTrace")]
 	internal static class TandemLookRecapPatch
 	{
-		static readonly AccessTools.FieldRef<AarController, List<GameObject>> Traces =
-			Reflect.FieldRefAccess<AarController, List<GameObject>>("_shotTraces");
+		static readonly AccessTools.FieldRef<AarController, List<ShotTraceVisual>> Traces =
+			Reflect.FieldRefAccess<AarController, List<ShotTraceVisual>>("_shotTraces");
 
 		static bool Prepare() => Traces != null && TandemLook.CanColour;
 
@@ -200,19 +200,19 @@ namespace T90A.Common
 			catch (Exception exception) { PatchGuard.Failed("Tandem recap", exception); }
 		}
 
-		static void Postfix(AarController __instance, GHPC.Weapons.ShotInfo __0, bool __1, int __state)
+		static void Postfix(AarController __instance, GHPC.DataStructures.Tree<GHPC.Weapons.ShotInfo>.Leaf __0, bool __1, int __state)
 		{
 			try
 			{
 				var traces = Traces(__instance);
-				var type = __0?.TypeInfo;
+				var type = __0?.Data?.TypeInfo;
 				bool precursor = TandemLook.IsPrecursor(type), second = SplitCharges.IsExtraJet(type);
 				if (!__1 || __state < 0 || traces == null || (!precursor && !second)) return;
 				for (int i = __state; i < traces.Count; i++)
 				{
-					var visual = traces[i] != null ? traces[i].GetComponent<ShotTraceVisual>() : null;
+					var visual = traces[i];
 					if (visual == null) continue;
-					// read in ShotTraceVisual.Start, the frame after: set here it takes
+					// Reapply the colour and radius to the pooled trace.
 					if (precursor) TandemLook.MakeYellow(visual);
 					else
 					{
@@ -220,6 +220,7 @@ namespace T90A.Common
 						visual.IsJet = true;
 						visual.radius = 0.025f;
 					}
+					visual.Initialize();
 				}
 			}
 			catch (Exception exception) { PatchGuard.Failed("Tandem recap", exception); }

@@ -93,7 +93,7 @@ namespace T90A.Common
 			{
 				NightType?.SetValue(vehicle, GHPC.Equipment.Optics.NightVisionType.None);
 				var settings = Spotter?.GetValue(vehicle);
-				var best = settings == null ? null : Reflect.Field(settings.GetType(), "_bestNightVision");
+				var best = settings == null ? null : Reflect.Field(typeof(GHPC.AI.TargetSpotterSettings), "_bestNightVision");
 				if (best != null)
 				{
 					best.SetValue(settings, GHPC.AI.TargetSpotterSettings.NightVisionQuality.None);

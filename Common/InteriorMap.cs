@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using GHPC;
+using GHPC.Weaponry;
 using MelonLoader;
 using UnityEngine;
 
@@ -242,7 +243,7 @@ namespace T90A.Common
 				var slot = Find(root, slotPath);
 				if (slot == null) continue;
 				var rack = slot.GetComponentInParent<GHPC.Weapons.AmmoRack>();
-				var placeholder = slot.GetComponent<GHPC.Weapons.AmmoVisualPlaceholder>();
+				var placeholder = slot.GetComponent<AmmoVisualPlaceholder>();
 				var chargeSlot = placeholder != null && placeholder.PairedChargeSlot != null
 					? placeholder.PairedChargeSlot
 					: chargePath != null ? Find(root, chargePath) : null;
@@ -274,7 +275,7 @@ namespace T90A.Common
 			foreach (var copyEntry in Copies)
 			{
 				var template = Find(root, copyEntry.Template);
-				var placeholder = template != null ? template.GetComponent<GHPC.Weapons.AmmoVisualPlaceholder>() : null;
+				var placeholder = template != null ? template.GetComponent<AmmoVisualPlaceholder>() : null;
 				var rack = template != null ? template.GetComponentInParent<GHPC.Weapons.AmmoRack>() : null;
 				if (placeholder == null || rack == null)
 				{
@@ -288,9 +289,9 @@ namespace T90A.Common
 				copy.transform.localRotation = template.localRotation;
 				copy.transform.localScale = template.localScale;
 				// A filled template's round comes along with Instantiate, and the rack doesn't know it.
-				foreach (var visual in copy.GetComponentsInChildren<GHPC.Weapons.AmmoStoredVisual>(true))
+				foreach (var visual in copy.GetComponentsInChildren<AmmoStoredVisual>(true))
 					Object.DestroyImmediate(visual.gameObject);
-				var cph = copy.GetComponent<GHPC.Weapons.AmmoVisualPlaceholder>();
+				var cph = copy.GetComponent<AmmoVisualPlaceholder>();
 				cph.RackIndex = copyEntry.RackIndex;
 				cph.PairedChargeSlot = null;
 				if (copyEntry.ChargeTemplate != null)
@@ -338,7 +339,7 @@ namespace T90A.Common
 			foreach (var chargeSpec in ChargeSlots)
 			{
 				var slotTransform = Find(root, chargeSpec.Slot);
-				var placeholder = slotTransform != null ? slotTransform.GetComponent<GHPC.Weapons.AmmoVisualPlaceholder>() : null;
+				var placeholder = slotTransform != null ? slotTransform.GetComponent<AmmoVisualPlaceholder>() : null;
 				if (placeholder == null)
 				{
 					problems?.Add($"'{chargeSpec.Slot}' (slot for charge slot '{chargeSpec.Name}') not found");

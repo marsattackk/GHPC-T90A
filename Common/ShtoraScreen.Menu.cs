@@ -58,8 +58,8 @@ namespace T90A.Common
 		[HarmonyPatch(typeof(WeaponHud), "Update")]
 		static class WeaponHudPatch
 		{
-			static readonly AccessTools.FieldRef<WeaponHud, Text> HudText =
-				Reflect.FieldRefAccess<WeaponHud, Text>("_hudText");
+			static readonly AccessTools.FieldRef<WeaponHud, TMPro.TMP_Text> HudText =
+				Reflect.FieldRefAccess<WeaponHud, TMPro.TMP_Text>("_hudText");
 			static readonly Dictionary<RectTransform, object[]> Lifted =
 				Shared<Dictionary<RectTransform, object[]>>("GHPCMods.ShtoraScreen.HudLift.v2");
 
@@ -111,14 +111,9 @@ namespace T90A.Common
 			static string _ours;
 
 			// Unwrapped: with zero extents and wrapping on, every character gets a line of its own.
-			static float Height(Text t, string s)
-			{
-				var settings = t.GetGenerationSettings(Vector2.zero);
-				settings.horizontalOverflow = HorizontalWrapMode.Overflow;
-				return t.cachedTextGeneratorForLayout.GetPreferredHeight(s, settings) / t.pixelsPerUnit;
-			}
+			static float Height(TMPro.TMP_Text t, string s) => t.GetPreferredValues(s, float.PositiveInfinity, float.PositiveInfinity).y;
 
-			static void Lift(Text t, float by)
+			static void Lift(TMPro.TMP_Text t, float by)
 			{
 				var rect = t.rectTransform;
 				bool known = Lifted.TryGetValue(rect, out var lifted);
@@ -128,7 +123,7 @@ namespace T90A.Common
 				Lifted[rect] = new object[] { top, t.text };
 			}
 
-			static void Settle(Text t)
+			static void Settle(TMPro.TMP_Text t)
 			{
 				if (t == null || Lifted.Count == 0) return;
 				var rect = t.rectTransform;

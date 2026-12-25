@@ -22,7 +22,7 @@ namespace T90A.Common
 			static GameObject _root, _panel;
 			static Canvas _canvas;
 			static WeaponHud _weaponHud;
-			static Text _weaponHudText;
+			static TMPro.TMP_Text _weaponHudText;
 			static float _nextHudLook;
 			static Image[] _lamps;
 			static Image _spz;
@@ -70,7 +70,7 @@ namespace T90A.Common
 				{
 					_nextHudLook = Time.unscaledTime + 1f;
 					_weaponHud = UnityEngine.Object.FindObjectOfType<WeaponHud>();
-					_weaponHudText = _weaponHud != null ? _weaponHud.GetComponent<Text>() : null;
+					_weaponHudText = _weaponHud != null ? _weaponHud.GetComponent<TMPro.TMP_Text>() : null;
 				}
 				var hud = _weaponHud != null ? _weaponHud.GetComponentInParent<Canvas>()?.rootCanvas : null;
 				if (own != null && hud != null && (own.sortingLayerID != hud.sortingLayerID || own.sortingOrder != hud.sortingOrder))

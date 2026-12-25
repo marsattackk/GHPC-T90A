@@ -4,7 +4,6 @@ using System.Linq;
 using System.Reflection;
 using GHPC;
 using GHPC.Weaponry;
-using GHPC.Weapons;
 using HarmonyLib;
 using MelonLoader;
 using UnityEngine;

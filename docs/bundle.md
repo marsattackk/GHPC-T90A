@@ -196,6 +196,7 @@ the version (Releasing in [MAINTAINING.md](../MAINTAINING.md#releasing)).
 | 0.5.1 | `e8ee068d0e7e88414a02288fac136a54405ddae264bd9dfb04935bcb2dc58d1d` |
 | 0.5.2 | `ef1e8e75a8753e60017d42240dafa0c9eb0611508ce4e43a8e029f1d582ff5aa` |
 | 0.5.3 | `2d908371ed319505eaf2bccf7ac1475037b197001ceb9595233033c692fab1d1` |
+| 0.5.4 | `2d908371ed319505eaf2bccf7ac1475037b197001ceb9595233033c692fab1d1` |
 
 0.1.0 and 0.4.2 are missing because my saved zips for those don't match what GitHub serves.
 

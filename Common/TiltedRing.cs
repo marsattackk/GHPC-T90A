@@ -112,13 +112,7 @@ namespace T90A.Common
 					if (pose.PosedTransforms == null) continue;
 					foreach (var link in Links.Values)
 						if (link != null && link.Turret != null && (object)link.Unit == pose.Unit)
-							pose.PosedTransforms.Add(new GHPC.Weapons.ShotInfo.PosRot
-							{
-								Trans = link.Turret,
-								Pos = link.Turret.localPosition,
-								Rot = link.Turret.localRotation,
-								Parent = link.Turret.parent
-							});
+							pose.PosedTransforms.Add(new GHPC.Weapons.ShotInfo.PosRot(link.Turret, link.Turret.localPosition, link.Turret.localRotation, link.Turret.parent));
 				}
 			}
 		}
